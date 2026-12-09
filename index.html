@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 1: Negociar en medio del conflicto | Módulo 10</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Cinzel, Inter & Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #1e293b;
+        }
+
+        .font-serif-title { font-family: 'Cinzel', serif; }
+        .font-academic { font-family: 'Merriweather', Georgia, serif; }
+
+        /* Contenedor Principal 16:9 sobre Blanco Puro */
+        #presentation-wrapper {
+            width: 98%;
+            max-width: 1380px;
+            aspect-ratio: 16 / 9;
+            max-height: 90vh;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 20px 45px -12px rgba(15, 35, 55, 0.14);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .presentation-zone { cursor: none !important; background-color: #ffffff; }
+        .presentation-zone section { background-color: #ffffff !important; }
+
+        /* Transición de Diapositivas */
+        .slide {
+            display: none;
+            opacity: 0;
+            height: 100%;
+            width: 100%;
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            animation: slideFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateX(16px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Entradas escalonadas */
+        .slide.active .anim-item {
+            opacity: 0;
+            animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .slide.active .delay-1 { animation-delay: 0.05s; }
+        .slide.active .delay-2 { animation-delay: 0.12s; }
+        .slide.active .delay-3 { animation-delay: 0.20s; }
+        .slide.active .delay-4 { animation-delay: 0.28s; }
+        .slide.active .delay-5 { animation-delay: 0.36s; }
+
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Movimientos continuos para iconos y símbolos */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float { animation: gentleFloat 2.8s ease-in-out infinite; }
+
+        @keyframes gentleFloatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float-slow { animation: gentleFloatSlow 3.6s ease-in-out infinite; }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+        .animate-sway { animation: gentleSway 3.1s ease-in-out infinite; transform-origin: center; }
+
+        @keyframes angryShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-2px, -2px) rotate(-5deg); }
+            50% { transform: translate(2px, -1px) rotate(5deg); }
+            75% { transform: translate(-1px, 1px) rotate(-3deg); }
+        }
+        .animate-angry { animation: angryShake 1.4s ease-in-out infinite; transform-origin: center; }
+
+        @keyframes softScale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .animate-icon-pulse { animation: softScale 2.4s ease-in-out infinite; }
+
+        /* Líneas SVG en movimiento (muy visibles) */
+        @keyframes flowDash {
+            to { stroke-dashoffset: -32; }
+        }
+        .flow-line {
+            stroke-dasharray: 8 6;
+            animation: flowDash 1.05s linear infinite;
+        }
+        .flow-line-fast {
+            stroke-dasharray: 6 5;
+            animation: flowDash 0.75s linear infinite;
+        }
+
+        /* Pulso en centros de ecosistemas */
+        @keyframes ringPulse {
+            0% { box-shadow: 0 0 0 0 rgba(14, 116, 144, 0.35); }
+            70% { box-shadow: 0 0 0 12px rgba(14, 116, 144, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 116, 144, 0); }
+        }
+        .node-pulse { animation: ringPulse 2.3s infinite; }
+
+        .motion-card {
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .motion-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -6px rgba(15, 45, 70, 0.12);
+        }
+
+        /* Paleta de Carátula: Azul Petróleo, Terracota Andino y Esmeralda */
+        .cover-title-gradient {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0f766e 48%, #c2410c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Paleta Pastel Limpia */
+        .pastel-sky    { background-color: #eef7fd; border-color: #bae6fd; }
+        .pastel-teal   { background-color: #ecf9f8; border-color: #99f6e4; }
+        .pastel-mint   { background-color: #edf9f2; border-color: #bbf7d0; }
+        .pastel-sand   { background-color: #fef9e8; border-color: #fde68a; }
+        .pastel-peach  { background-color: #fff3eb; border-color: #fed7aa; }
+        .pastel-coral  { background-color: #fff1f2; border-color: #fecdd3; }
+        .pastel-indigo { background-color: #f1f5fe; border-color: #c7d2fe; }
+        .pastel-slate  { background-color: #f8fafc; border-color: #cbd5e1; }
+
+        /* Pregunta para la sala */
+        .debate-ribbon {
+            background: linear-gradient(90deg, #ffedd5 0%, #fff7ed 100%);
+            border-left: 4px solid #c2410c;
+            color: #7c2d12;
+            padding: 0.42rem 0.85rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        /* Puntero Láser Rojo */
+        #laser-pointer {
+            position: fixed;
+            width: 9px;
+            height: 9px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 12px 4px rgba(239, 68, 68, 0.72), 0 0 24px 9px rgba(239, 68, 68, 0.35);
+            transition: opacity 0.12s ease;
+            opacity: 0;
+        }
+
+        /* Exportación a PDF */
+        @media print {
+            @page { size: landscape; margin: 0; }
+            body, html { height: auto !important; overflow: visible !important; background-color: #ffffff !important; }
+            header, #controls-bar, #laser-pointer { display: none !important; }
+            #presentation-wrapper {
+                width: 100% !important; max-width: none !important; height: auto !important; max-height: none !important;
+                aspect-ratio: auto !important; box-shadow: none !important; border: none !important; border-radius: 0 !important;
+            }
+            main { height: auto !important; overflow: visible !important; display: block !important; }
+            .slide {
+                display: flex !important; opacity: 1 !important; transform: none !important; animation: none !important;
+                height: 100vh !important; page-break-after: always; break-after: page; page-break-inside: avoid;
+            }
+            .anim-item { opacity: 1 !important; animation: none !important; }
+            .flow-line, .flow-line-fast, .animate-float, .animate-float-slow, .animate-sway, .animate-angry, .animate-icon-pulse, .node-pulse { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="presentation-wrapper">
+        <!-- Puntero Láser -->
+        <div id="laser-pointer"></div>
+
+        <!-- Barra de Progreso Superior -->
+        <div class="w-full bg-slate-100 h-1.5 shrink-0 z-50">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-800 via-teal-600 to-orange-600 transition-all duration-300 w-0"></div>
+        </div>
+
+        <!-- Encabezado Superior -->
+        <header class="w-full h-11 bg-white border-b border-slate-200 px-4 md:px-6 flex items-center justify-between z-40 shrink-0">
+            <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-900 to-teal-700 flex items-center justify-center text-orange-100 shadow-sm">
+                    <i data-lucide="handshake" class="w-4 h-4 animate-sway"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-950 block font-serif-title leading-none">Módulo 10 · Unidad 1</span>
+                    <span class="text-[9px] text-slate-500 hidden sm:inline">Maestría en Preparación, Gestión y Evaluación de Proyectos</span>
+                </div>
+            </div>
+
+            <div id="top-slide-title" class="hidden lg:block text-[11px] text-slate-700 font-semibold px-3 py-1 rounded-full bg-slate-50 border border-slate-200 truncate max-w-md">
+                Carátula
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span id="slide-counter" class="text-[11px] font-bold text-slate-500 mr-1">1 / 12</span>
+                <button onclick="window.print()" title="Descargar como PDF" class="px-2 py-1 text-slate-600 hover:text-sky-800 hover:bg-sky-50 border border-slate-200 rounded-md transition-colors flex items-center gap-1">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    <span class="text-[10px] font-bold hidden sm:inline">PDF</span>
+                </button>
+                <button onclick="toggleFullscreen()" title="Pantalla Completa (F)" class="p-1.5 text-slate-600 hover:text-teal-800 hover:bg-slate-100 rounded-md transition-colors">
+                    <i data-lucide="maximize" class="w-3.5 h-3.5" id="fullscreen-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Escenario Principal -->
+        <main class="flex-1 relative w-full overflow-hidden presentation-zone" id="presentation-stage">
+
+            <!-- =========================================================
+                 DIAPOSITIVA 0: CARÁTULA CON ESCENA SVG DE MESA DE NEGOCIACIÓN
+            ========================================================== -->
+            <section class="slide active flex-col items-center justify-center p-6 text-center relative" data-title="Carátula · Unidad 1">
+                <div class="z-10 flex flex-col items-center my-auto w-full max-w-5xl">
+                    <div class="anim-item delay-1 inline-flex items-center gap-2 px-4 py-1 rounded-full border border-sky-200 pastel-sky text-sky-950 text-[9.5px] tracking-widest uppercase mb-3 font-bold shadow-sm">
+                        <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-sky-700 animate-icon-pulse"></i>
+                        Maestría en Preparación, Gestión y Evaluación de Proyectos · Gestión Integral de Riesgos
+                    </div>
+
+                    <h2 class="anim-item delay-1 text-xs sm:text-sm font-bold tracking-[0.2em] text-orange-700 uppercase mb-1.5 font-serif-title">
+                        Módulo 10. Negociación y Resolución de Conflictos
+                    </h2>
+
+                    <h1 class="anim-item delay-2 text-2xl sm:text-4xl md:text-[2.7rem] font-extrabold tracking-tight font-serif-title mb-3 leading-tight cover-title-gradient">
+                        Unidad 1. Negociar en medio del conflicto, cultura, tipos, técnicas, roles y diversidad en la mesa
+                    </h1>
+
+                    <!-- Ilustración SVG Animada: Mesa de Trabajo con Siluetas y Símbolos -->
+                    <div class="anim-item delay-3 w-full max-w-2xl my-2">
+                        <svg viewBox="0 0 640 165" class="w-full h-auto mx-auto">
+                            <!-- Flechas de conexión animadas sobre la mesa -->
+                            <path d="M 155 58 Q 320 12 485 58" fill="none" stroke="#0f766e" stroke-width="2.5" class="flow-line"/>
+                            <polygon points="480,52 492,59 479,63" fill="#0f766e"/>
+                            <path d="M 485 72 Q 320 110 155 72" fill="none" stroke="#c2410c" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="160,67 148,71 160,78" fill="#c2410c"/>
+
+                            <!-- Símbolo Izquierda: Pensador / Duda -->
+                            <g class="animate-float">
+                                <circle cx="115" cy="30" r="15" fill="#eef7fd" stroke="#0284c7" stroke-width="2"/>
+                                <text x="115" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">?</text>
+                            </g>
+                            <!-- Símbolo Centro: Idea / Acuerdo -->
+                            <g class="animate-icon-pulse" style="transform-origin: 320px 30px;">
+                                <circle cx="320" cy="30" r="18" fill="#fef9e8" stroke="#d97706" stroke-width="2"/>
+                                <path d="M320 19 a7 7 0 0 0 -4 12.7 v2.3 h8 v-2.3 a7 7 0 0 0 -4 -12.7 z M317 37 h6" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+                            <!-- Símbolo Derecha: Tensión / Rayo -->
+                            <g class="animate-angry" style="transform-origin: 525px 30px;">
+                                <circle cx="525" cy="30" r="15" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                                <polygon points="527,20 519,31 525,31 523,40 531,29 525,29" fill="#e11d48"/>
+                            </g>
+
+                            <!-- Silueta Izquierda (Dirigente / Comunidad) -->
+                            <g fill="#0c4a6e">
+                                <circle cx="120" cy="76" r="14"/>
+                                <path d="M 96 122 C 96 98, 144 98, 144 122 Z"/>
+                            </g>
+                            <!-- Silueta Centro-Izquierda -->
+                            <g fill="#0f766e">
+                                <circle cx="220" cy="78" r="12"/>
+                                <path d="M 200 122 C 200 101, 240 101, 240 122 Z"/>
+                            </g>
+                            <!-- Silueta Centro-Derecha -->
+                            <g fill="#0f766e">
+                                <circle cx="420" cy="78" r="12"/>
+                                <path d="M 400 122 C 400 101, 440 101, 440 122 Z"/>
+                            </g>
+                            <!-- Silueta Derecha (Empresa) -->
+                            <g fill="#9a3412">
+                                <circle cx="520" cy="76" r="14"/>
+                                <path d="M 496 122 C 496 98, 544 98, 544 122 Z"/>
+                            </g>
+
+                            <!-- Mesa de Negociación -->
+                            <rect x="85" y="118" width="470" height="16" rx="8" fill="#1e293b"/>
+                            <rect x="135" y="134" width="12" height="24" rx="3" fill="#475569"/>
+                            <rect x="493" y="134" width="12" height="24" rx="3" fill="#475569"/>
+                            <text x="320" y="129.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f8fafc" letter-spacing="2">MESA DE NEGOCIACIÓN Y RESOLUCIÓN DE CONFLICTOS</text>
+                        </svg>
+                    </div>
+
+                    <p class="anim-item delay-4 text-slate-600 text-xs sm:text-sm font-academic italic max-w-3xl mb-3">
+                        «Lo que la teoría del conflicto nos enseña antes de sentarnos a negociar y lo que debemos saber hacer cuando ya estamos sentados»
+                    </p>
+
+                    <p class="anim-item delay-5 text-xs font-bold text-sky-950">
+                        M.Sc. Alberto Mercado Carrasco
+                    </p>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 1: INTRODUCCIÓN · CASO ALIANZA DE LA QUINUA (MESA SVG)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="Introducción · Alianza de la Quinua Real">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-orange-700 font-bold text-[10px] uppercase tracking-wider block">Introducción · Caso Hipotético de Trabajo</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="users" class="w-5 h-5 text-orange-700 animate-sway"></i> Una alianza que nadie quiere perder y una mesa que nadie sabe conducir
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-sand border px-2.5 py-1 rounded-full text-amber-950">Planta al 70% · Altiplano Sur</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- ESCENA SVG CENTRAL: MESA DE TRABAJO CON 4 ACTORES Y SÍMBOLOS ANIMADOS -->
+                    <div class="anim-item delay-1 relative flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 items-center min-h-0">
+                        
+                        <!-- Izquierda: Asociación + Municipio -->
+                        <div class="lg:col-span-3 flex flex-col gap-2.5">
+                            <div class="pastel-mint border-2 border-emerald-300 rounded-xl p-2.5 motion-card">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-sm"><i data-lucide="sprout" class="w-4 h-4 text-emerald-700 animate-float"></i></span>
+                                    <strong class="text-[11px] text-emerald-950">Doña Justina Condori</strong>
+                                </div>
+                                <p class="text-[9.5px] text-slate-700">140 familias (4 comunidades). Exige <strong>asamblea a fin de mes</strong> y <strong>respeto</strong> a su presidencia.</p>
+                            </div>
+
+                            <div class="pastel-sky border-2 border-sky-300 rounded-xl p-2.5 motion-card">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-sm"><i data-lucide="landmark" class="w-4 h-4 text-sky-700 animate-sway"></i></span>
+                                    <strong class="text-[11px] text-sky-950">Gobierno Municipal</strong>
+                                </div>
+                                <p class="text-[9.5px] text-slate-700">Presión política: necesita <strong>inaugurar la planta</strong> antes de fin de año.</p>
+                            </div>
+                        </div>
+
+                        <!-- Centro: Ilustración SVG de la Mesa en Crisis -->
+                        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-2 flex flex-col items-center justify-center h-full shadow-sm">
+                            <svg viewBox="0 0 460 215" class="w-full h-full max-h-[225px]">
+                                <!-- Flechas de conflicto animadas desde los 4 lados -->
+                                <line x1="15" y1="60" x2="120" y2="95" stroke="#059669" stroke-width="2.5" class="flow-line"/>
+                                <line x1="15" y1="160" x2="120" y2="125" stroke="#0284c7" stroke-width="2.5" class="flow-line"/>
+                                <line x1="445" y1="60" x2="340" y2="95" stroke="#dc2626" stroke-width="2.5" class="flow-line-fast"/>
+                                <line x1="445" y1="160" x2="340" y2="125" stroke="#d97706" stroke-width="2.5" class="flow-line"/>
+
+                                <!-- Símbolo de Molestia (Izquierda - Justina ignorada) -->
+                                <g class="animate-angry" style="transform-origin: 145px 42px;">
+                                    <circle cx="145" cy="42" r="16" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                                    <path d="M138 36 L144 42 L138 48 M152 36 L146 42 L152 48" stroke="#e11d48" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                </g>
+                                <text x="145" y="18" text-anchor="middle" font-size="9" font-weight="700" fill="#be123c">FALTA DE RESPETO</text>
+
+                                <!-- Símbolo de Tensión Central (Choque) -->
+                                <g class="animate-icon-pulse" style="transform-origin: 230px 48px;">
+                                    <polygon points="232,26 220,50 230,50 227,68 242,44 231,44" fill="#ea580c"/>
+                                </g>
+
+                                <!-- Símbolo de Reloj/Presión (Derecha - Brooks 48h) -->
+                                <g class="animate-sway" style="transform-origin: 315px 42px;">
+                                    <circle cx="315" cy="42" r="16" fill="#fef9e8" stroke="#d97706" stroke-width="2"/>
+                                    <line x1="315" y1="42" x2="315" y2="33" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+                                    <line x1="315" y1="42" x2="322" y2="45" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+                                <text x="315" y="18" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">¡ULTIMÁTUM 48H!</text>
+
+                                <!-- Silueta Justina (Izq) -->
+                                <g fill="#065f46">
+                                    <circle cx="145" cy="94" r="15"/>
+                                    <path d="M 118 148 C 118 118, 172 118, 172 148 Z"/>
+                                </g>
+                                <!-- Silueta Brooks (Der) -->
+                                <g fill="#9a3412">
+                                    <circle cx="315" cy="94" r="15"/>
+                                    <path d="M 288 148 C 288 118, 342 118, 342 148 Z"/>
+                                </g>
+                                <!-- Nube de pensamiento sobre la mesa -->
+                                <g class="animate-float">
+                                    <rect x="180" y="94" width="100" height="32" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+                                    <text x="230" y="108" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">¿Precio o</text>
+                                    <text x="230" y="119" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e">Relación?</text>
+                                </g>
+
+                                <!-- Mesa Central -->
+                                <rect x="105" y="146" width="250" height="18" rx="7" fill="#0f172a"/>
+                                <text x="230" y="158" text-anchor="middle" font-size="9" font-weight="700" fill="#fde68a">PLANTA DE QUINUA REAL (70%)</text>
+                                <rect x="140" y="164" width="10" height="34" rx="2" fill="#475569"/>
+                                <rect x="310" y="164" width="10" height="34" rx="2" fill="#475569"/>
+                                <text x="230" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">«Todos negociamos a diario, ¿pero negociamos bien?»</text>
+                            </svg>
+                        </div>
+
+                        <!-- Derecha: Importadora + Fundación -->
+                        <div class="lg:col-span-3 flex flex-col gap-2.5">
+                            <div class="pastel-coral border-2 border-rose-300 rounded-xl p-2.5 motion-card">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-sm"><i data-lucide="briefcase" class="w-4 h-4 text-rose-700 animate-angry"></i></span>
+                                    <strong class="text-[11px] text-rose-950">Daniel Brooks (Canadá)</strong>
+                                </div>
+                                <p class="text-[9.5px] text-slate-700">Precio fijo 3 años + firma en <strong>48h</strong>. Solo habla con varones e ignora a Justina.</p>
+                            </div>
+
+                            <div class="pastel-sand border-2 border-amber-300 rounded-xl p-2.5 motion-card">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-sm"><i data-lucide="coins" class="w-4 h-4 text-amber-700 animate-icon-pulse"></i></span>
+                                    <strong class="text-[11px] text-amber-950">Fundación Cofinanciadora</strong>
+                                </div>
+                                <p class="text-[9.5px] text-slate-700">Condición firme: <strong>sin contrato firmado</strong> no desembolsa la última cuota.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="anim-item delay-2 debate-ribbon text-[10.5px] shrink-0">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-orange-700 shrink-0 animate-icon-pulse"></i>
+                        <span><strong>Pregunta para la sala:</strong> ¿Se trata solo del precio por quintal, o hay algo más profundo que, si no se atiende, hará fracasar cualquier acuerdo sobre el precio?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 2: PRIMERA PARTE · 1.1 ENTELMAN Y 1.2 QUÉ ES NEGOCIAR (RADIAL)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="1.1. Entelman y 1.2. Qué significa negociar">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-teal-700 font-bold text-[10px] uppercase tracking-wider block">PRIMERA PARTE. ANTES DE LA MESA: TEORÍA DEL CONFLICTO</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="radar" class="w-5 h-5 text-teal-700 animate-sway"></i> 1.1. El conflicto como relación (Entelman) y 1.2. Qué significa negociar
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-teal border px-2.5 py-1 rounded-full text-teal-950">Negotium = No Ocio (Preparación)</span>
+                </div>
+
+                <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3.5 overflow-hidden">
+                    
+                    <!-- IZQUIERDA: ECOSISTEMA RADIAL DE REMO ENTELMAN (ICONO CENTRAL + 4 LÍNEAS) -->
+                    <div class="anim-item delay-1 lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-3 flex flex-col justify-between shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <strong class="text-xs text-sky-950">1.1. Remo Entelman (2002): Conflicto = Relación Social</strong>
+                            <span class="text-[9px] pastel-sky px-2 py-0.5 rounded-full font-bold text-sky-900">«Tienen o creen tener»</span>
+                        </div>
+
+                        <!-- Radial SVG + 4 Nodos -->
+                        <div class="relative flex-1 flex items-center justify-center my-1 min-h-[200px]">
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 200">
+                                <line x1="200" y1="100" x2="80" y2="42" stroke="#0284c7" stroke-width="2.5" class="flow-line"/>
+                                <line x1="200" y1="100" x2="320" y2="42" stroke="#0f766e" stroke-width="2.5" class="flow-line"/>
+                                <line x1="200" y1="100" x2="80" y2="158" stroke="#d97706" stroke-width="2.5" class="flow-line"/>
+                                <line x1="200" y1="100" x2="320" y2="158" stroke="#e11d48" stroke-width="2.5" class="flow-line"/>
+                            </svg>
+
+                            <!-- Centro Protagónico -->
+                            <div class="z-10 w-24 h-24 rounded-full bg-gradient-to-br from-sky-800 to-teal-700 text-white flex flex-col items-center justify-center text-center p-2 shadow-lg node-pulse">
+                                <i data-lucide="network" class="w-6 h-6 mb-0.5 animate-float"></i>
+                                <span class="text-[9px] font-bold leading-tight">4 BASES DEL CONFLICTO</span>
+                            </div>
+
+                            <!-- 4 Nodos -->
+                            <div class="absolute top-1 left-1 w-36 pastel-sky border rounded-lg p-1.5 text-center shadow-sm motion-card">
+                                <strong class="text-[9.5px] text-sky-950 block">1. Naturaleza</strong>
+                                <span class="text-[8.5px] text-slate-600">Intereses, recursos, valores.</span>
+                            </div>
+                            <div class="absolute top-1 right-1 w-36 pastel-teal border rounded-lg p-1.5 text-center shadow-sm motion-card">
+                                <strong class="text-[9.5px] text-teal-950 block">2. Posiciones / Intereses</strong>
+                                <span class="text-[8.5px] text-slate-600">De lo exigido a lo necesario.</span>
+                            </div>
+                            <div class="absolute bottom-1 left-1 w-36 pastel-sand border rounded-lg p-1.5 text-center shadow-sm motion-card">
+                                <strong class="text-[9.5px] text-amber-950 block">3. Dinámica</strong>
+                                <span class="text-[8.5px] text-slate-600">Fragmenta o fortalece vínculos.</span>
+                            </div>
+                            <div class="absolute bottom-1 right-1 w-36 pastel-coral border rounded-lg p-1.5 text-center shadow-sm motion-card">
+                                <strong class="text-[9.5px] text-rose-950 block">4. Poder</strong>
+                                <span class="text-[8.5px] text-slate-600">Ignorarlo = negociar a ciegas.</span>
+                            </div>
+                        </div>
+
+                        <p class="text-[9.5px] text-center text-slate-600 bg-slate-50 p-1.5 rounded-lg border">
+                            Incompatibilidad <strong>aparente</strong> → se disuelve · Incompatibilidad <strong>real</strong> → se administra.
+                        </p>
+                    </div>
+
+                    <!-- DERECHA: 1.2 CONDICIONES DE HARVARD + CUÁNDO NO NEGOCIAR + MAAN -->
+                    <div class="anim-item delay-2 lg:col-span-6 flex flex-col justify-between gap-2.5">
+                        <!-- 3 Condiciones Conectadas -->
+                        <div class="pastel-mint border rounded-xl p-3">
+                            <strong class="text-xs text-emerald-950 block mb-2">1.2. Tres Condiciones para Negociar (Fisher, Ury y Patton)</strong>
+                            <div class="relative grid grid-cols-3 gap-2 text-center text-[9.5px]">
+                                <div class="bg-white p-2 rounded-lg border border-emerald-200 shadow-sm">
+                                    <i data-lucide="repeat" class="w-4 h-4 text-emerald-700 mx-auto mb-1 animate-sway"></i>
+                                    <strong>Ida y vuelta</strong><span class="block text-[8.5px] text-slate-500">Sin imposición</span>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg border border-emerald-200 shadow-sm">
+                                    <i data-lucide="handshake" class="w-4 h-4 text-teal-700 mx-auto mb-1 animate-float"></i>
+                                    <strong>Propósito</strong><span class="block text-[8.5px] text-slate-500">Querer acordar</span>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg border border-emerald-200 shadow-sm">
+                                    <i data-lucide="git-merge" class="w-4 h-4 text-sky-700 mx-auto mb-1 animate-icon-pulse"></i>
+                                    <strong>Intereses mixtos</strong><span class="block text-[8.5px] text-slate-500">Comunes + opuestos</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cuándo NO Negociar + MAAN -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
+                            <div class="pastel-coral border rounded-xl p-2.5 flex flex-col justify-center">
+                                <strong class="text-[11px] text-rose-950 mb-1 flex items-center gap-1"><i data-lucide="octagon-x" class="w-4 h-4 text-rose-700 animate-angry"></i> Cuándo NO negociar</strong>
+                                <ul class="text-[9.5px] text-slate-700 space-y-1">
+                                    <li>• Derechos indisponibles / ley.</li>
+                                    <li>• Mala fe (solo ganar tiempo).</li>
+                                    <li>• Desequilibrio extremo de poder.</li>
+                                    <li>• Alternativa propia muy superior.</li>
+                                </ul>
+                            </div>
+                            <div class="pastel-sand border rounded-xl p-2.5 flex flex-col justify-center">
+                                <strong class="text-[11px] text-amber-950 mb-1 flex items-center gap-1"><i data-lucide="anchor" class="w-4 h-4 text-amber-700 animate-float"></i> La MAAN (Piso Mínimo)</strong>
+                                <p class="text-[9.5px] text-slate-700 leading-snug">
+                                    <strong>Mejor Alternativa a un Acuerdo Negociado:</strong> lo que harás si la mesa fracasa. Nunca aceptes por debajo de tu MAAN.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="debate-ribbon text-[10px] shrink-0">
+                            <i data-lucide="help-circle" class="w-4 h-4 text-orange-700 shrink-0"></i>
+                            <span><strong>Pregunta:</strong> ¿Cuál es la MAAN de la asociación y cuál la de la importadora? ¿Quién tiene la alternativa más débil?</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 3: 1.3 DE LAS POSICIONES A LOS INTERESES (ICEBERG ANIMADO)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="1.3. De las posiciones a los intereses">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-teal-700 font-bold text-[10px] uppercase tracking-wider block">PRIMERA PARTE. ANTES DE LA MESA</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="layers" class="w-5 h-5 text-teal-700 animate-float"></i> 1.3. De las posiciones a los intereses, el giro que cambió la manera de negociar
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-sky border px-2.5 py-1 rounded-full text-sky-950">Obtenga el sí (Harvard, 1981)</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2.5 overflow-hidden">
+                    <!-- Flujo Vertical-Horizontal: Superficie (Posiciones) -> Profundidad (Intereses) -> Soluciones -->
+                    <div class="anim-item delay-1 grid grid-cols-1 md:grid-cols-11 gap-2 items-center flex-1 min-h-0">
+                        
+                        <!-- Importadora -->
+                        <div class="md:col-span-4 flex flex-col gap-2.5 h-full justify-center">
+                            <div class="pastel-coral border-2 border-rose-300 rounded-xl p-3 motion-card">
+                                <span class="text-[9px] font-extrabold uppercase text-rose-700 block">POSICIÓN (Lo que exige)</span>
+                                <p class="text-xs font-bold text-rose-950 mt-0.5">«Precio fijo por 3 años y firma en 48 horas»</p>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg class="w-8 h-8" viewBox="0 0 32 32"><line x1="16" y1="2" x2="16" y2="24" stroke="#0f766e" stroke-width="3" class="flow-line-fast"/><polygon points="10,22 16,30 22,22" fill="#0f766e"/></svg>
+                            </div>
+                            <div class="pastel-teal border-2 border-teal-400 rounded-xl p-3 motion-card">
+                                <span class="text-[9px] font-extrabold uppercase text-teal-700 block">INTERÉS REAL (Por qué lo quiere)</span>
+                                <p class="text-[11px] text-slate-800 mt-0.5">Asegurar <strong>abastecimiento estable</strong> para sus clientes y cubrirse ante volatilidad internacional.</p>
+                            </div>
+                        </div>
+
+                        <!-- Centro: Icono Iceberg / Giro -->
+                        <div class="md:col-span-3 flex flex-col items-center justify-center text-center p-2">
+                            <div class="w-28 h-28 rounded-full bg-gradient-to-br from-sky-900 to-teal-700 text-white flex flex-col items-center justify-center shadow-lg node-pulse mb-2">
+                                <i data-lucide="arrow-down-circle" class="w-8 h-8 mb-1 animate-float"></i>
+                                <span class="text-[10px] font-bold">PREGUNTAR<br>¿POR QUÉ?</span>
+                            </div>
+                            <span class="text-[9.5px] font-bold text-slate-600">Las posiciones chocan;<br>los intereses se conectan.</span>
+                        </div>
+
+                        <!-- Asociación -->
+                        <div class="md:col-span-4 flex flex-col gap-2.5 h-full justify-center">
+                            <div class="pastel-coral border-2 border-rose-300 rounded-xl p-3 motion-card">
+                                <span class="text-[9px] font-extrabold uppercase text-rose-700 block">POSICIÓN (Lo que exige)</span>
+                                <p class="text-xs font-bold text-rose-950 mt-0.5">«No firmamos sin asamblea y queremos precio mayor»</p>
+                            </div>
+                            <div class="flex justify-center">
+                                <svg class="w-8 h-8" viewBox="0 0 32 32"><line x1="16" y1="2" x2="16" y2="24" stroke="#0f766e" stroke-width="3" class="flow-line-fast"/><polygon points="10,22 16,30 22,22" fill="#0f766e"/></svg>
+                            </div>
+                            <div class="pastel-mint border-2 border-emerald-400 rounded-xl p-3 motion-card">
+                                <span class="text-[9px] font-extrabold uppercase text-emerald-700 block">INTERESES REALES (Por qué lo quiere)</span>
+                                <p class="text-[11px] text-slate-800 mt-0.5">Proteger <strong>ingreso familiar</strong>, legitimidad dirigencial ante bases y <strong>trato respetuoso</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soluciones Creativas Desbloqueadas -->
+                    <div class="anim-item delay-2 pastel-sand border-2 border-amber-300 rounded-xl p-2.5 shrink-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[10px]">
+                            <span class="font-extrabold text-amber-950 flex items-center gap-1.5"><i data-lucide="lightbulb" class="w-4 h-4 text-amber-600 animate-icon-pulse"></i> SOLUCIONES QUE NACEN DE LOS INTERESES:</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-amber-300 font-semibold">1. Precio base + banda internacional</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-amber-300 font-semibold">2. Carta de intención hoy + firma tras asamblea</span>
+                            <span class="bg-white px-2.5 py-1 rounded-full border border-amber-300 font-semibold">3. Asistencia técnica para certificación</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 4: SEGUNDA PARTE · 2.1 NORMAS Y 2.2 CULTURA EN BOLIVIA
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="2.1. Normas y 2.2. Cultura negociadora en Bolivia">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-orange-700 font-bold text-[10px] uppercase tracking-wider block">SEGUNDA PARTE. LA CULTURA DE LA NEGOCIACIÓN EN BOLIVIA</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="landmark" class="w-5 h-5 text-orange-700 animate-sway"></i> 2.1. Respaldo normativo y 2.2. Entre la mesa de diálogo y el bloqueo
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2.5 overflow-hidden">
+                    <!-- 2.1 Flujo Normativo Boliviano -->
+                    <div class="anim-item delay-1 relative grid grid-cols-2 md:grid-cols-4 gap-2.5 text-[9.5px]">
+                        <svg class="hidden md:block absolute top-1/2 left-10 right-10 w-[calc(100%-5rem)] h-2 -translate-y-1/2 pointer-events-none" viewBox="0 0 1000 10" preserveAspectRatio="none">
+                            <line x1="0" y1="5" x2="1000" y2="5" stroke="#0284c7" stroke-width="2.5" class="flow-line"/>
+                        </svg>
+                        <div class="z-10 pastel-sky border rounded-xl p-2 flex items-center gap-2 shadow-sm">
+                            <i data-lucide="globe" class="w-4 h-4 text-sky-700 shrink-0 animate-float"></i>
+                            <div><strong>CPE Arts. 1 y 10.I</strong><span class="block text-slate-600">Intercultural y cultura de paz.</span></div>
+                        </div>
+                        <div class="z-10 pastel-teal border rounded-xl p-2 flex items-center gap-2 shadow-sm">
+                            <i data-lucide="users" class="w-4 h-4 text-teal-700 shrink-0"></i>
+                            <div><strong>CPE Art. 49.I</strong><span class="block text-slate-600">Negociación colectiva.</span></div>
+                        </div>
+                        <div class="z-10 pastel-indigo border rounded-xl p-2 flex items-center gap-2 shadow-sm">
+                            <i data-lucide="scale" class="w-4 h-4 text-indigo-700 shrink-0"></i>
+                            <div><strong>Ley 708 (Art. 22)</strong><span class="block text-slate-600">Medio accesorio a conciliación.</span></div>
+                        </div>
+                        <div class="z-10 pastel-mint border rounded-xl p-2 flex items-center gap-2 shadow-sm">
+                            <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                            <div><strong>Ley 341</strong><span class="block text-slate-600">Control social en proyectos.</span></div>
+                        </div>
+                    </div>
+
+                    <!-- 2.2 Dos Rostros de la Cultura Negociadora Boliviana -->
+                    <div class="anim-item delay-2 grid grid-cols-1 md:grid-cols-11 gap-2 items-stretch flex-1 min-h-0">
+                        <!-- Rostro 1: Conflicto y Bloqueo -->
+                        <div class="md:col-span-5 pastel-coral border-2 border-rose-200 rounded-xl p-3 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    <i data-lucide="megaphone" class="w-5 h-5 text-rose-700 animate-angry"></i>
+                                    <strong class="text-xs text-rose-950">La Paradoja de la Presión</strong>
+                                </div>
+                                <ul class="text-[10px] text-slate-700 space-y-1.5">
+                                    <li><strong>F. Calderón (2011–2012):</strong> En el <strong>~70%</strong> de conflictos el Estado es el principal demandado.</li>
+                                    <li><strong>J. C. Campero (2017):</strong> Funciona lo que no debería (bloqueo) y falla el diálogo por falta de eficacia.</li>
+                                    <li><strong>Guerra del Agua (Cbba, 2000):</strong> Excluir a partes con poder real de veto = conflicto aplazado.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Flecha Puente -->
+                        <div class="md:col-span-1 flex flex-col items-center justify-center">
+                            <svg class="w-12 h-8 hidden md:block" viewBox="0 0 60 30">
+                                <line x1="4" y1="15" x2="56" y2="15" stroke="#0f766e" stroke-width="3" class="flow-line-fast"/>
+                                <polygon points="50,9 60,15 50,21" fill="#0f766e"/>
+                            </svg>
+                            <span class="text-[8.5px] font-bold text-teal-900 text-center">Clave<br>Cultural</span>
+                        </div>
+
+                        <!-- Rostro 2: Reciprocidad Andina -->
+                        <div class="md:col-span-5 pastel-mint border-2 border-emerald-300 rounded-xl p-3 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    <i data-lucide="heart-handshake" class="w-5 h-5 text-emerald-700 animate-float"></i>
+                                    <strong class="text-xs text-emerald-950">Recursos Culturales: Ayni y Minka</strong>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 my-1.5 text-[9.5px]">
+                                    <div class="bg-white p-2 rounded-lg border border-emerald-200">
+                                        <strong class="text-emerald-900 block">AYNI</strong>
+                                        Ayuda retribuida en relación de largo plazo y confianza.
+                                    </div>
+                                    <div class="bg-white p-2 rounded-lg border border-emerald-200">
+                                        <strong class="text-emerald-900 block">MINKA</strong>
+                                        Trabajo colectivo orientado al beneficio común.
+                                    </div>
+                                </div>
+                                <p class="text-[9.5px] text-emerald-950 font-semibold">Es exactamente la lógica de la negociación integrativa.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="anim-item delay-3 debate-ribbon text-[10px] shrink-0">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-orange-700 shrink-0"></i>
+                        <span><strong>Pregunta para la sala:</strong> ¿Qué tendría que cambiar en el diseño de nuestros proyectos para que una organización social prefiera negociar antes que bloquear?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 5: 2.3 PERSUADIR VS MANIPULAR (ECOSISTEMA RADIAL DE CIALDINI)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="2.3. Negociar es persuadir (Cialdini)">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-orange-700 font-bold text-[10px] uppercase tracking-wider block">SEGUNDA PARTE. CULTURA DE LA NEGOCIACIÓN</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-orange-600 animate-icon-pulse"></i> 2.3. Negociar es persuadir, aunque persuadir no es manipular
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-peach border px-2.5 py-1 rounded-full text-orange-950">Robert Cialdini · 7 Principios de Influencia</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- ECOSISTEMA RADIAL: ICONO CENTRAL + 7 LÍNEAS ANIMADAS ALREDEDOR -->
+                    <div class="anim-item delay-1 relative flex-1 bg-white border border-slate-200 rounded-2xl flex items-center justify-center min-h-0 overflow-hidden">
+                        <!-- 7 Líneas SVG desde el centro (460, 155) hacia los 7 nodos -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 920 310" preserveAspectRatio="none">
+                            <line x1="460" y1="155" x2="145" y2="55"  stroke="#0284c7" stroke-width="2.5" class="flow-line"/>
+                            <line x1="460" y1="155" x2="115" y2="155" stroke="#0f766e" stroke-width="2.5" class="flow-line"/>
+                            <line x1="460" y1="155" x2="155" y2="255" stroke="#059669" stroke-width="2.5" class="flow-line"/>
+                            <line x1="460" y1="155" x2="460" y2="38"  stroke="#d97706" stroke-width="2.5" class="flow-line-fast"/>
+                            <line x1="460" y1="155" x2="775" y2="55"  stroke="#4f46e5" stroke-width="2.5" class="flow-line"/>
+                            <line x1="460" y1="155" x2="805" y2="155" stroke="#e11d48" stroke-width="2.5" class="flow-line-fast"/>
+                            <line x1="460" y1="155" x2="765" y2="255" stroke="#c2410c" stroke-width="2.5" class="flow-line"/>
+                        </svg>
+
+                        <!-- ICONO CENTRAL -->
+                        <div class="z-20 w-36 h-36 rounded-full bg-gradient-to-br from-sky-900 via-teal-700 to-orange-700 text-white flex flex-col items-center justify-center text-center p-3 shadow-xl node-pulse">
+                            <i data-lucide="magnet" class="w-8 h-8 mb-1 animate-float"></i>
+                            <strong class="text-[11px] leading-tight">PERSUASIÓN ÉTICA</strong>
+                            <span class="text-[8.5px] text-sky-100 mt-0.5">Razones, no sesgos</span>
+                        </div>
+
+                        <!-- 7 Nodos Alrededor -->
+                        <div class="absolute top-2 left-1/2 -translate-x-1/2 z-10 pastel-sand border rounded-xl px-3 py-1.5 text-center shadow-sm motion-card">
+                            <strong class="text-[10px] text-amber-950">1. Reciprocidad</strong>
+                            <span class="block text-[8.5px] text-slate-600">Asistencia técnica gratuita</span>
+                        </div>
+
+                        <div class="absolute top-6 left-4 z-10 w-44 pastel-sky border rounded-xl p-2 shadow-sm motion-card">
+                            <strong class="text-[10px] text-sky-950 block">2. Compromiso y Coherencia</strong>
+                            <span class="text-[8.5px] text-slate-600">Fidelidad a lo ya pactado.</span>
+                        </div>
+
+                        <div class="absolute top-1/2 -translate-y-1/2 left-3 z-10 w-44 pastel-teal border rounded-xl p-2 shadow-sm motion-card">
+                            <strong class="text-[10px] text-teal-950 block">3. Prueba Social</strong>
+                            <span class="text-[8.5px] text-slate-600">Visitar otra asociación exportadora.</span>
+                        </div>
+
+                        <div class="absolute bottom-5 left-5 z-10 w-44 pastel-mint border rounded-xl p-2 shadow-sm motion-card">
+                            <strong class="text-[10px] text-emerald-950 block">4. Simpatía</strong>
+                            <span class="text-[8.5px] text-slate-600">Receptividad ante trato cordial.</span>
+                        </div>
+
+                        <div class="absolute top-6 right-4 z-10 w-44 pastel-indigo border rounded-xl p-2 shadow-sm motion-card">
+                            <strong class="text-[10px] text-indigo-950 block">5. Autoridad</strong>
+                            <span class="text-[8.5px] text-slate-600">Confianza en criterio experto.</span>
+                        </div>
+
+                        <div class="absolute top-1/2 -translate-y-1/2 right-3 z-10 w-44 pastel-coral border rounded-xl p-2 shadow-sm motion-card">
+                            <strong class="text-[10px] text-rose-950 block">6. Escasez (¡Cuidado!)</strong>
+                            <span class="text-[8.5px] text-rose-800">Ultimátum 48h = contraproducente.</span>
+                        </div>
+
+                        <div class="absolute bottom-5 right-5 z-10 w-44 pastel-peach border rounded-xl p-2 shadow-sm motion-card">
+                            <strong class="text-[10px] text-orange-950 block">7. Unidad</strong>
+                            <span class="text-[8.5px] text-slate-600">Pertenecer a un mismo proyecto.</span>
+                        </div>
+                    </div>
+
+                    <!-- Línea Ética -->
+                    <div class="anim-item delay-2 grid grid-cols-1 md:grid-cols-2 gap-3 text-[10px] shrink-0">
+                        <div class="pastel-mint border rounded-lg px-3 py-1.5 flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                            <span><strong>Persuasión legítima:</strong> Ofrece información y beneficios reales para decidir mejor.</span>
+                        </div>
+                        <div class="pastel-coral border rounded-lg px-3 py-1.5 flex items-center gap-2">
+                            <i data-lucide="x-circle" class="w-4 h-4 text-rose-700 shrink-0"></i>
+                            <span><strong>Manipulación:</strong> Explota sesgos para que el otro decida contra su propio interés.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 6: TERCERA PARTE · 3.1 WALTON/MCKERSIE Y 3.2 ZOPA (RAIFFA)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="3.1. Clasificación y 3.2. Distributiva vs. Integrativa">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-sky-700 font-bold text-[10px] uppercase tracking-wider block">TERCERA PARTE. LOS TIPOS DE NEGOCIACIÓN</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="sliders" class="w-5 h-5 text-sky-700 animate-sway"></i> 3.1. Los 4 subprocesos (Walton y McKersie) y 3.2. Distributiva vs. Integrativa
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2.5 overflow-hidden">
+                    <!-- 3.1 Los 4 Tableros Simultáneos (Conectados por línea animada) -->
+                    <div class="anim-item delay-1 relative grid grid-cols-2 md:grid-cols-4 gap-2.5 text-[9.5px]">
+                        <svg class="hidden md:block absolute top-1/2 left-10 right-10 w-[calc(100%-5rem)] h-2 -translate-y-1/2 pointer-events-none" viewBox="0 0 1000 10" preserveAspectRatio="none">
+                            <line x1="0" y1="5" x2="1000" y2="5" stroke="#0284c7" stroke-width="2.5" class="flow-line"/>
+                        </svg>
+                        <div class="z-10 pastel-coral border rounded-xl p-2.5 motion-card">
+                            <i data-lucide="pie-chart" class="w-4 h-4 text-rose-700 mb-1 animate-icon-pulse"></i>
+                            <strong class="text-rose-950 block">1. Distributiva</strong>
+                            <span>Reparto del precio (uno gana, otro pierde).</span>
+                        </div>
+                        <div class="z-10 pastel-mint border rounded-xl p-2.5 motion-card">
+                            <i data-lucide="puzzle" class="w-4 h-4 text-emerald-700 mb-1 animate-float"></i>
+                            <strong class="text-emerald-950 block">2. Integrativa</strong>
+                            <span>Crear valor (asistencia técnica).</span>
+                        </div>
+                        <div class="z-10 pastel-sand border rounded-xl p-2.5 motion-card">
+                            <i data-lucide="smile" class="w-4 h-4 text-amber-700 mb-1 animate-sway"></i>
+                            <strong class="text-amber-950 block">3. Actitudes</strong>
+                            <span>Confianza (Brooks ignora a Justina).</span>
+                        </div>
+                        <div class="z-10 pastel-indigo border rounded-xl p-2.5 motion-card">
+                            <i data-lucide="users" class="w-4 h-4 text-indigo-700 mb-1 animate-float"></i>
+                            <strong class="text-indigo-950 block">4. Intraorganizacional</strong>
+                            <span>Justina convence a la asamblea.</span>
+                        </div>
+                    </div>
+
+                    <!-- 3.2 Gráfico Visual de la ZOPA (Raiffa, 1982) + Integrativa -->
+                    <div class="anim-item delay-2 grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 min-h-0">
+                        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-3 flex flex-col justify-between shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <strong class="text-xs text-sky-950">3.2. Negociación Distributiva: Mapa de ZOPA (Howard Raiffa, 1982)</strong>
+                                <span class="text-[9px] pastel-peach px-2 py-0.5 rounded font-bold text-orange-900">1 solo tema = distributiva</span>
+                            </div>
+                            <!-- Diagrama SVG de ZOPA y Ancla -->
+                            <svg viewBox="0 0 500 92" class="w-full h-auto my-1">
+                                <line x1="30" y1="48" x2="470" y2="48" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+                                <!-- ZOPA Zona Verde -->
+                                <rect x="175" y="34" width="150" height="28" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+                                <text x="250" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">ZOPA (Zona de Acuerdo)</text>
+                                <!-- Reserva Vendedor -->
+                                <circle cx="175" cy="48" r="7" fill="#0284c7"/>
+                                <text x="175" y="22" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">Reserva Asociación</text>
+                                <!-- Reserva Comprador -->
+                                <circle cx="325" cy="48" r="7" fill="#c2410c"/>
+                                <text x="325" y="22" text-anchor="middle" font-size="9" font-weight="700" fill="#9a3412">Reserva Importadora</text>
+                                <!-- Ancla -->
+                                <polygon points="105,64 112,78 98,78" fill="#4f46e5" class="animate-float"/>
+                                <text x="105" y="89" text-anchor="middle" font-size="9" font-weight="700" fill="#3730a3">ANCLA (1ra cifra)</text>
+                            </svg>
+                            <p class="text-[9.5px] text-slate-600">El <strong>precio de reserva</strong> deriva de la MAAN. El <strong>ancla</strong> condiciona el punto final.</p>
+                        </div>
+
+                        <div class="lg:col-span-5 pastel-teal border rounded-xl p-3 flex flex-col justify-between">
+                            <strong class="text-xs text-teal-950 flex items-center gap-1.5"><i data-lucide="plus-circle" class="w-4 h-4 text-teal-700 animate-icon-pulse"></i> Negociación Integrativa (Crear Valor)</strong>
+                            <p class="text-[10px] text-slate-700 leading-snug">
+                                Aprovecha <strong>valoraciones distintas</strong>: la empresa valora estabilidad; la asociación valora asamblea y protección ante caídas.
+                            </p>
+                            <div class="bg-white p-2 rounded-lg border border-teal-200 text-[9.5px] font-bold text-teal-900">
+                                Regla de oro: Más temas en la mesa = más intercambios de beneficio mutuo.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="anim-item delay-3 debate-ribbon text-[10px] shrink-0">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-orange-700 shrink-0"></i>
+                        <span><strong>Pregunta para la sala:</strong> Si agregamos duración, asistencia técnica, calendario y reconocimiento de asamblea, ¿por qué tantos negociadores se quedan en un solo tema?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 7: 3.3 OTRAS CLASIFICACIONES PARA PROYECTOS (RADIAL)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="3.3. Otras clasificaciones útiles para proyectos">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-sky-700 font-bold text-[10px] uppercase tracking-wider block">TERCERA PARTE. LOS TIPOS DE NEGOCIACIÓN</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="compass" class="w-5 h-5 text-sky-700 animate-float"></i> 3.3. Otras clasificaciones útiles para quienes gestionan proyectos
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2.5 overflow-hidden">
+                    <!-- RADIAL CENTRAL DE DIAGNÓSTICO (4 EJES CON LÍNEAS ANIMADAS) -->
+                    <div class="anim-item delay-1 relative flex-1 bg-white border border-slate-200 rounded-2xl flex items-center justify-center min-h-0">
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 900 320" preserveAspectRatio="none">
+                            <line x1="450" y1="160" x2="170" y2="75"  stroke="#0284c7" stroke-width="3" class="flow-line"/>
+                            <line x1="450" y1="160" x2="730" y2="75"  stroke="#0f766e" stroke-width="3" class="flow-line"/>
+                            <line x1="450" y1="160" x2="170" y2="245" stroke="#d97706" stroke-width="3" class="flow-line"/>
+                            <line x1="450" y1="160" x2="730" y2="245" stroke="#4f46e5" stroke-width="3" class="flow-line"/>
+                        </svg>
+
+                        <!-- Centro Protagónico -->
+                        <div class="z-20 w-40 h-40 rounded-full bg-gradient-to-br from-sky-900 to-teal-700 text-white flex flex-col items-center justify-center text-center p-3 shadow-xl node-pulse">
+                            <i data-lucide="clipboard-list" class="w-8 h-8 mb-1 animate-sway"></i>
+                            <strong class="text-xs leading-tight">DIAGNÓSTICO ESTRATÉGICO</strong>
+                            <span class="text-[8.5px] text-sky-100 mt-1">Antes de sentarse</span>
+                        </div>
+
+                        <!-- 4 Nodos -->
+                        <div class="absolute top-4 left-6 w-64 pastel-sky border-2 border-sky-300 rounded-xl p-3 shadow-sm motion-card z-10">
+                            <div class="flex items-center gap-2 mb-1"><i data-lucide="users" class="w-4 h-4 text-sky-700"></i><strong class="text-xs text-sky-950">1. Número de Partes</strong></div>
+                            <p class="text-[10px] text-slate-700">Bilateral vs. <strong>Multilateral</strong> (coaliciones: asociación, empresa, municipio y fundación).</p>
+                        </div>
+
+                        <div class="absolute top-4 right-6 w-64 pastel-teal border-2 border-teal-300 rounded-xl p-3 shadow-sm motion-card z-10">
+                            <div class="flex items-center gap-2 mb-1"><i data-lucide="user-check" class="w-4 h-4 text-teal-700"></i><strong class="text-xs text-teal-950">2. Participación</strong></div>
+                            <p class="text-[10px] text-slate-700">Directa vs. <strong>Por representantes</strong> (dirigentes/gerentes que rinden cuentas a bases).</p>
+                        </div>
+
+                        <div class="absolute bottom-4 left-6 w-64 pastel-sand border-2 border-amber-300 rounded-xl p-3 shadow-sm motion-card z-10">
+                            <div class="flex items-center gap-2 mb-1"><i data-lucide="refresh-cw" class="w-4 h-4 text-amber-700"></i><strong class="text-xs text-amber-950">3. Relación Temporal</strong></div>
+                            <p class="text-[10px] text-slate-700">De una sola vez vs. <strong>Relación continua</strong> (importa el resultado y el vínculo futuro).</p>
+                        </div>
+
+                        <div class="absolute bottom-4 right-6 w-64 pastel-indigo border-2 border-indigo-300 rounded-xl p-3 shadow-sm motion-card z-10">
+                            <div class="flex items-center gap-2 mb-1"><i data-lucide="building-2" class="w-4 h-4 text-indigo-700"></i><strong class="text-xs text-indigo-950">4. Ámbito</strong></div>
+                            <p class="text-[10px] text-slate-700">Comercial, laboral/colectiva, <strong>pública o social</strong> (reglas y lenguajes propios).</p>
+                        </div>
+                    </div>
+
+                    <div class="anim-item delay-2 pastel-mint border rounded-xl px-4 py-2 text-[10.5px] text-emerald-950 text-center font-semibold shrink-0">
+                        Caso Quinua = Multilateral + Por representantes + Relación continua + Intercultural → No basta una oferta económica; exige tiempo, reglas y respaldo a representantes.
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 8: CUARTA PARTE · 4.1 HARVARD Y 4.2 SIETE ELEMENTOS (RADIAL)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="4.1. Método de Harvard y 4.2. Siete Elementos">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-emerald-700 font-bold text-[10px] uppercase tracking-wider block">CUARTA PARTE. TÉCNICAS Y PASOS PARA UNA NEGOCIACIÓN EFECTIVA</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="target" class="w-5 h-5 text-emerald-700 animate-icon-pulse"></i> 4.1. Método de Harvard y 4.2. Los siete elementos como métrica
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- 4.1 Los 4 Principios en Flujo Superior -->
+                    <div class="anim-item delay-1 relative grid grid-cols-2 md:grid-cols-4 gap-2 text-[9.5px] shrink-0">
+                        <svg class="hidden md:block absolute top-1/2 left-8 right-8 w-[calc(100%-4rem)] h-2 -translate-y-1/2 pointer-events-none" viewBox="0 0 1000 10" preserveAspectRatio="none">
+                            <line x1="0" y1="5" x2="1000" y2="5" stroke="#059669" stroke-width="2.5" class="flow-line"/>
+                        </svg>
+                        <div class="z-10 pastel-coral border rounded-lg p-2 shadow-sm">
+                            <strong class="text-rose-950 block">1. Personas ≠ Problema</strong>
+                            <span>Suave con personas, firme con problema (reconocer a Justina).</span>
+                        </div>
+                        <div class="z-10 pastel-teal border rounded-lg p-2 shadow-sm">
+                            <strong class="text-teal-950 block">2. Intereses, no posiciones</strong>
+                            <span>Ir al «por qué» detrás de la exigencia.</span>
+                        </div>
+                        <div class="z-10 pastel-sand border rounded-lg p-2 shadow-sm">
+                            <strong class="text-amber-950 block">3. Opciones mutuas</strong>
+                            <span>Separar el momento de inventar del de evaluar.</span>
+                        </div>
+                        <div class="z-10 pastel-sky border rounded-lg p-2 shadow-sm">
+                            <strong class="text-sky-950 block">4. Criterios objetivos</strong>
+                            <span>Precios internacionales, costos certificados.</span>
+                        </div>
+                    </div>
+
+                    <!-- 4.2 RADIAL DE LOS 7 ELEMENTOS -->
+                    <div class="anim-item delay-2 relative flex-1 bg-white border border-slate-200 rounded-2xl flex items-center justify-center min-h-0">
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 920 260" preserveAspectRatio="none">
+                            <line x1="460" y1="130" x2="145" y2="48"  stroke="#0f766e" stroke-width="2.2" class="flow-line"/>
+                            <line x1="460" y1="130" x2="115" y2="130" stroke="#0284c7" stroke-width="2.2" class="flow-line"/>
+                            <line x1="460" y1="130" x2="155" y2="212" stroke="#059669" stroke-width="2.2" class="flow-line"/>
+                            <line x1="460" y1="130" x2="460" y2="30"  stroke="#d97706" stroke-width="2.2" class="flow-line-fast"/>
+                            <line x1="460" y1="130" x2="775" y2="48"  stroke="#4f46e5" stroke-width="2.2" class="flow-line"/>
+                            <line x1="460" y1="130" x2="805" y2="130" stroke="#c2410c" stroke-width="2.2" class="flow-line"/>
+                            <line x1="460" y1="130" x2="765" y2="212" stroke="#e11d48" stroke-width="2.2" class="flow-line"/>
+                        </svg>
+
+                        <!-- Centro -->
+                        <div class="z-20 w-32 h-32 rounded-full bg-gradient-to-br from-emerald-800 to-sky-900 text-white flex flex-col items-center justify-center text-center p-2 shadow-lg node-pulse">
+                            <i data-lucide="gauge" class="w-7 h-7 mb-1 animate-sway"></i>
+                            <strong class="text-[10px] leading-tight">MÉTRICA DE 7 ELEMENTOS</strong>
+                        </div>
+
+                        <!-- 7 Nodos -->
+                        <div class="absolute top-1.5 left-1/2 -translate-x-1/2 z-10 pastel-sand border rounded-lg px-3 py-1 text-center shadow-sm">
+                            <strong class="text-[9.5px] text-amber-950">1. Intereses</strong> <span class="text-[8.5px] text-slate-600">¿Los satisface?</span>
+                        </div>
+                        <div class="absolute top-4 left-4 z-10 w-44 pastel-teal border rounded-lg p-1.5 shadow-sm">
+                            <strong class="text-[9.5px] text-teal-950 block">2. Opciones</strong>
+                            <span class="text-[8.5px] text-slate-600">¿Se exploraron varias?</span>
+                        </div>
+                        <div class="absolute top-1/2 -translate-y-1/2 left-3 z-10 w-44 pastel-sky border rounded-lg p-1.5 shadow-sm">
+                            <strong class="text-[9.5px] text-sky-950 block">3. Legitimidad</strong>
+                            <span class="text-[8.5px] text-slate-600">¿Criterios objetivos?</span>
+                        </div>
+                        <div class="absolute bottom-4 left-5 z-10 w-44 pastel-mint border rounded-lg p-1.5 shadow-sm">
+                            <strong class="text-[9.5px] text-emerald-950 block">4. Alternativas</strong>
+                            <span class="text-[8.5px] text-slate-600">¿Supera cada MAAN?</span>
+                        </div>
+                        <div class="absolute top-4 right-4 z-10 w-44 pastel-indigo border rounded-lg p-1.5 shadow-sm">
+                            <strong class="text-[9.5px] text-indigo-950 block">5. Compromisos</strong>
+                            <span class="text-[8.5px] text-slate-600">¿Claros y verificables?</span>
+                        </div>
+                        <div class="absolute top-1/2 -translate-y-1/2 right-3 z-10 w-44 pastel-peach border rounded-lg p-1.5 shadow-sm">
+                            <strong class="text-[9.5px] text-orange-950 block">6. Comunicación</strong>
+                            <span class="text-[8.5px] text-slate-600">¿Intercambio eficiente?</span>
+                        </div>
+                        <div class="absolute bottom-4 right-5 z-10 w-44 pastel-coral border rounded-lg p-1.5 shadow-sm">
+                            <strong class="text-[9.5px] text-rose-950 block">7. Relación</strong>
+                            <span class="text-[8.5px] text-slate-600">¿Quedó igual o mejor?</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 9: 4.3 LOS 6 PASOS APLICADOS A LA QUINUA (FLUJOGRAMA)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="4.3. Los 6 pasos de una buena negociación">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-emerald-700 font-bold text-[10px] uppercase tracking-wider block">CUARTA PARTE. TÉCNICAS Y PASOS</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="workflow" class="w-5 h-5 text-emerald-700 animate-icon-pulse"></i> 4.3. Los pasos de una buena negociación aplicados a la alianza de la quinua
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-3 overflow-hidden">
+                    <!-- FLUJOGRAMA DE 6 PASOS CON CONECTORES ANIMADOS -->
+                    <div class="anim-item delay-1 relative grid grid-cols-1 md:grid-cols-3 gap-4 flex-1 items-center min-h-0">
+                        <!-- Línea superior animada -->
+                        <svg class="hidden md:block absolute top-[24%] left-16 right-16 w-[calc(100%-8rem)] h-3 pointer-events-none" viewBox="0 0 1000 12" preserveAspectRatio="none">
+                            <line x1="0" y1="6" x2="1000" y2="6" stroke="#0f766e" stroke-width="3" class="flow-line"/>
+                        </svg>
+                        <!-- Línea inferior animada -->
+                        <svg class="hidden md:block absolute top-[74%] left-16 right-16 w-[calc(100%-8rem)] h-3 pointer-events-none" viewBox="0 0 1000 12" preserveAspectRatio="none">
+                            <line x1="0" y1="6" x2="1000" y2="6" stroke="#c2410c" stroke-width="3" class="flow-line"/>
+                        </svg>
+
+                        <div class="z-10 pastel-sky border-2 border-sky-300 rounded-xl p-3 motion-card">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-sky-800 text-white text-[9px] font-bold">PASO 1</span>
+                                <i data-lucide="clipboard-pen" class="w-4 h-4 text-sky-700 animate-float"></i>
+                            </div>
+                            <strong class="text-xs text-sky-950 block">Preparación (Se gana aquí)</strong>
+                            <p class="text-[9.5px] text-slate-700 mt-0.5">Intereses, MAAN, criterios objetivos y <strong>cómo decide la asociación</strong>.</p>
+                        </div>
+
+                        <div class="z-10 pastel-teal border-2 border-teal-300 rounded-xl p-3 motion-card">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-teal-800 text-white text-[9px] font-bold">PASO 2</span>
+                                <i data-lucide="door-open" class="w-4 h-4 text-teal-700 animate-sway"></i>
+                            </div>
+                            <strong class="text-xs text-teal-950 block">Apertura y Clima</strong>
+                            <p class="text-[9.5px] text-slate-700 mt-0.5">Reglas claras y <strong>reconocimiento explícito</strong> a doña Justina y la asamblea.</p>
+                        </div>
+
+                        <div class="z-10 pastel-mint border-2 border-emerald-300 rounded-xl p-3 motion-card">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-800 text-white text-[9px] font-bold">PASO 3</span>
+                                <i data-lucide="ear" class="w-4 h-4 text-emerald-700 animate-icon-pulse"></i>
+                            </div>
+                            <strong class="text-xs text-emerald-950 block">Exploración</strong>
+                            <p class="text-[9.5px] text-slate-700 mt-0.5">Preguntas abiertas para descubrir intereses; escuchar más de lo que se habla.</p>
+                        </div>
+
+                        <div class="z-10 pastel-sand border-2 border-amber-300 rounded-xl p-3 motion-card">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-amber-700 text-white text-[9px] font-bold">PASO 4</span>
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-amber-700 animate-icon-pulse"></i>
+                            </div>
+                            <strong class="text-xs text-amber-950 block">Propuestas y Evaluación</strong>
+                            <p class="text-[9.5px] text-slate-700 mt-0.5">Combinar temas (banda de precio + asistencia) y contrastar con criterios objetivos.</p>
+                        </div>
+
+                        <div class="z-10 pastel-peach border-2 border-orange-300 rounded-xl p-3 motion-card">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-orange-700 text-white text-[9px] font-bold">PASO 5</span>
+                                <i data-lucide="file-signature" class="w-4 h-4 text-orange-700 animate-float"></i>
+                            </div>
+                            <strong class="text-xs text-orange-950 block">Cierre por Etapas</strong>
+                            <p class="text-[9.5px] text-slate-700 mt-0.5"><strong>Carta de intención hoy</strong> + contrato definitivo tras aprobación de asamblea.</p>
+                        </div>
+
+                        <div class="z-10 pastel-indigo border-2 border-indigo-300 rounded-xl p-3 motion-card">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full bg-indigo-800 text-white text-[9px] font-bold">PASO 6</span>
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-700 animate-sway"></i>
+                            </div>
+                            <strong class="text-xs text-indigo-950 block">Implementación y Seguimiento</strong>
+                            <p class="text-[9.5px] text-slate-700 mt-0.5">Incluir a la fundación y al municipio; un acuerdo incumplido destruye más que no acordar.</p>
+                        </div>
+                    </div>
+
+                    <div class="anim-item delay-2 bg-slate-900 text-white rounded-xl px-4 py-2 text-[10px] text-center shrink-0">
+                        <strong>Diagnóstico del caso:</strong> La mesa fracasó desde el <strong>Paso 1</strong> (sin preparación cultural) y el <strong>Paso 2</strong> (desconocer a la presidenta).
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 10: QUINTA PARTE · ESTEREOTIPOS, ROLES (SVG SILUETAS) Y ALIANZAS
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="5.1. Estereotipos, 5.2. Roles y 5.3. Alianzas">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-indigo-700 font-bold text-[10px] uppercase tracking-wider block">QUINTA PARTE. ESTEREOTIPOS, ROLES Y ALIANZAS EN LA MESA</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="users-round" class="w-5 h-5 text-indigo-700 animate-float"></i> 5.1. Estereotipos, 5.2. Roles en la mesa y 5.3. Alianzas (Partnerships)
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- 5.2 ILUSTRACIÓN SVG DE LOS 5 ROLES EN LA MESA CON SILUETAS Y SÍMBOLOS -->
+                    <div class="anim-item delay-1 bg-white border border-slate-200 rounded-xl p-2 shadow-sm">
+                        <div class="text-[9.5px] font-bold uppercase tracking-wider text-indigo-900 text-center mb-1">
+                            5.2. Los 5 Roles en la Mesa (¿Quién habla, quién decide y quién rinde cuentas?)
+                        </div>
+                        <svg viewBox="0 0 760 112" class="w-full h-auto max-h-[112px]">
+                            <!-- Línea conectora de roles -->
+                            <line x1="75" y1="68" x2="685" y2="68" stroke="#94a3b8" stroke-width="2" class="flow-line"/>
+
+                            <!-- Rol 1: Vocero -->
+                            <g transform="translate(75,0)">
+                                <circle cx="0" cy="20" r="11" fill="#eef7fd" stroke="#0284c7" stroke-width="1.5" class="animate-float"/>
+                                <text x="0" y="24" text-anchor="middle" font-size="11" fill="#0369a1">💬</text>
+                                <circle cx="0" cy="48" r="9" fill="#0c4a6e"/>
+                                <path d="M-15 78 C-15 62, 15 62, 15 78 Z" fill="#0c4a6e"/>
+                                <text x="0" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0c4a6e">Vocero</text>
+                                <text x="0" y="104" text-anchor="middle" font-size="8" fill="#64748b">Habla en mesa</text>
+                            </g>
+
+                            <!-- Rol 2: Decisor -->
+                            <g transform="translate(227,0)">
+                                <circle cx="0" cy="20" r="11" fill="#fef9e8" stroke="#d97706" stroke-width="1.5" class="animate-icon-pulse"/>
+                                <text x="0" y="24" text-anchor="middle" font-size="11" fill="#b45309">★</text>
+                                <circle cx="0" cy="48" r="9" fill="#b45309"/>
+                                <path d="M-15 78 C-15 62, 15 62, 15 78 Z" fill="#b45309"/>
+                                <text x="0" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Decisor (Asamblea)</text>
+                                <text x="0" y="104" text-anchor="middle" font-size="8" fill="#64748b">Aprueba el acuerdo</text>
+                            </g>
+
+                            <!-- Rol 3: Asesor Técnico -->
+                            <g transform="translate(380,0)">
+                                <circle cx="0" cy="20" r="11" fill="#ecf9f8" stroke="#0f766e" stroke-width="1.5" class="animate-sway"/>
+                                <text x="0" y="24" text-anchor="middle" font-size="11" fill="#0f766e">⚙</text>
+                                <circle cx="0" cy="48" r="9" fill="#0f766e"/>
+                                <path d="M-15 78 C-15 62, 15 62, 15 78 Z" fill="#0f766e"/>
+                                <text x="0" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59">Asesor Técnico</text>
+                                <text x="0" y="104" text-anchor="middle" font-size="8" fill="#64748b">Criterios objetivos</text>
+                            </g>
+
+                            <!-- Rol 4: Representante -->
+                            <g transform="translate(532,0)">
+                                <circle cx="0" cy="20" r="11" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" class="animate-float"/>
+                                <text x="0" y="24" text-anchor="middle" font-size="11" fill="#be123c">⚖</text>
+                                <circle cx="0" cy="48" r="9" fill="#9f1239"/>
+                                <path d="M-15 78 C-15 62, 15 62, 15 78 Z" fill="#9f1239"/>
+                                <text x="0" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#881337">Representante</text>
+                                <text x="0" y="104" text-anchor="middle" font-size="8" fill="#64748b">Rinde cuentas (bases)</text>
+                            </g>
+
+                            <!-- Rol 5: Facilitador -->
+                            <g transform="translate(685,0)">
+                                <circle cx="0" cy="20" r="11" fill="#edf9f2" stroke="#059669" stroke-width="1.5" class="animate-icon-pulse"/>
+                                <text x="0" y="24" text-anchor="middle" font-size="11" fill="#047857">🤝</text>
+                                <circle cx="0" cy="48" r="9" fill="#065f46"/>
+                                <path d="M-15 78 C-15 62, 15 62, 15 78 Z" fill="#065f46"/>
+                                <text x="0" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">Facilitador</text>
+                                <text x="0" y="104" text-anchor="middle" font-size="8" fill="#64748b">Conduce sin decidir</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- 5.1 Estereotipos y 5.3 Alianzas -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 flex-1 min-h-0">
+                        <div class="anim-item delay-2 pastel-coral border rounded-xl p-3 flex flex-col justify-between">
+                            <div>
+                                <strong class="text-xs text-rose-950 flex items-center gap-1.5 mb-1"><i data-lucide="brain" class="w-4 h-4 text-rose-700 animate-angry"></i> 5.1. Estereotipos (Kray, Thompson y Galinsky, 2001/2002)</strong>
+                                <p class="text-[9.5px] text-slate-700 leading-snug mb-1.5">
+                                    Atajos mentales recíprocos («lentos e informales» vs. «empresa abusiva»). La <strong>amenaza del estereotipo</strong> deteriora el desempeño cuando el contexto asocia negociar solo a rasgos masculinos; nombrarlo lo neutraliza y revalorizar la escucha invierte el resultado.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="anim-item delay-3 pastel-mint border rounded-xl p-3 flex flex-col justify-between">
+                            <div>
+                                <strong class="text-xs text-emerald-950 flex items-center gap-1.5 mb-1"><i data-lucide="handshake" class="w-4 h-4 text-emerald-700 animate-float"></i> 5.3. Alianzas o Partnerships</strong>
+                                <p class="text-[9.5px] text-slate-700 leading-snug">
+                                    No es compraventa aislada: es negociar el <strong>sistema de gobierno de la relación</strong> (decisiones conjuntas, información, riesgos y cláusula de conciliación/arbitraje <strong>Ley N.º 708</strong>). La crisis actual nació por pactar construir la planta sin reglas para operarla juntos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="anim-item delay-4 debate-ribbon text-[10px] shrink-0">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-orange-700 shrink-0"></i>
+                        <span><strong>Pregunta para la sala:</strong> Si Brooks se dirige solo a los varones y no a doña Justina, ¿qué estereotipo opera y qué efecto tiene en la credibilidad de la empresa?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 11: SEXTA PARTE · NEGOCIACIÓN INTERCULTURAL Y CIERRE
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="Sexta Parte · Negociación Intercultural y Cierre">
+                <div class="flex items-center justify-between mb-2 shrink-0 border-b border-slate-200 pb-1.5">
+                    <div>
+                        <span class="text-teal-700 font-bold text-[10px] uppercase tracking-wider block">SEXTA PARTE. LA NEGOCIACIÓN INTERCULTURAL</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="globe-2" class="w-5 h-5 text-teal-700 animate-sway"></i> 6.1. Edward T. Hall, 6.2. Interculturalidad boliviana y 6.3. Siete reglas prácticas
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2.5 overflow-hidden">
+                    <!-- 6.1 Hall (Choque de Lógicas) + 6.2 Bolivia -->
+                    <div class="anim-item delay-1 grid grid-cols-1 md:grid-cols-11 gap-2 items-stretch shrink-0">
+                        <div class="md:col-span-4 pastel-sky border rounded-xl p-2.5 text-[9.5px]">
+                            <strong class="text-sky-950 block mb-0.5">Bajo Contexto + Monocrónico (Canadá)</strong>
+                            <p class="text-slate-700">Palabra explícita, plazos estrictos (48h) y el <strong>contrato</strong> crea la confianza.</p>
+                        </div>
+                        <div class="md:col-span-1 flex items-center justify-center">
+                            <svg class="w-10 h-6 hidden md:block" viewBox="0 0 50 20"><line x1="4" y1="10" x2="46" y2="10" stroke="#0f766e" stroke-width="2.5" class="flow-line-fast"/><polygon points="42,5 50,10 42,15" fill="#0f766e"/><polygon points="8,5 0,10 8,15" fill="#0f766e"/></svg>
+                        </div>
+                        <div class="md:col-span-3 pastel-mint border rounded-xl p-2.5 text-[9.5px]">
+                            <strong class="text-emerald-950 block mb-0.5">Alto Contexto + Policrónico (Asociación)</strong>
+                            <p class="text-slate-700">Relación, historia compartida y asamblea: la <strong>confianza</strong> precede al contrato.</p>
+                        </div>
+                        <div class="md:col-span-3 pastel-sand border rounded-xl p-2.5 text-[9.5px]">
+                            <strong class="text-amber-950 block mb-0.5">6.2. Interculturalidad en Bolivia</strong>
+                            <p class="text-slate-700">El consenso comunitario da legitimidad; no acelerar la asamblea, <strong>preparar su información</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- 6.3 LAS 7 REGLAS PRÁCTICAS EN FLUJO VISUAL CON ICONOS -->
+                    <div class="anim-item delay-2 bg-white border border-slate-200 rounded-xl p-2.5 flex-1 flex flex-col justify-center">
+                        <div class="text-[9.5px] font-bold uppercase tracking-wider text-teal-900 mb-2 flex items-center gap-1.5">
+                            <i data-lucide="compass" class="w-4 h-4 text-teal-700 animate-float"></i> 6.3. Siete Reglas Prácticas para Negociar entre Culturas
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-[9px] text-center">
+                            <div class="pastel-sky border rounded-lg p-2 flex flex-col items-center"><i data-lucide="search" class="w-4 h-4 text-sky-700 mb-1"></i><strong>1. Investigar</strong><span>Quién decide realmente</span></div>
+                            <div class="pastel-teal border rounded-lg p-2 flex flex-col items-center"><i data-lucide="heart" class="w-4 h-4 text-teal-700 mb-1"></i><strong>2. Relación</strong><span>Antes de los números</span></div>
+                            <div class="pastel-mint border rounded-lg p-2 flex flex-col items-center"><i data-lucide="calendar-clock" class="w-4 h-4 text-emerald-700 mb-1"></i><strong>3. Plazos</strong><span>Carta de intención</span></div>
+                            <div class="pastel-sand border rounded-lg p-2 flex flex-col items-center"><i data-lucide="award" class="w-4 h-4 text-amber-700 mb-1"></i><strong>4. Reconocer</strong><span>Autoridades y mujeres</span></div>
+                            <div class="pastel-peach border rounded-lg p-2 flex flex-col items-center"><i data-lucide="repeat" class="w-4 h-4 text-orange-700 mb-1"></i><strong>5. Verificar</strong><span>Parafrasear acuerdos</span></div>
+                            <div class="pastel-coral border rounded-lg p-2 flex flex-col items-center"><i data-lucide="eye-off" class="w-4 h-4 text-rose-700 mb-1"></i><strong>6. Estereotipos</strong><span>Cuestionar los propios</span></div>
+                            <div class="pastel-indigo border rounded-lg p-2 flex flex-col items-center col-span-2 sm:col-span-1"><i data-lucide="file-check" class="w-4 h-4 text-indigo-700 mb-1"></i><strong>7. Documentar</strong><span>Contrato + asamblea</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Reflexión de Cierre -->
+                    <div class="anim-item delay-3 bg-gradient-to-r from-sky-950 via-teal-900 to-sky-950 text-white rounded-xl px-4 py-2.5 flex items-center gap-3 shrink-0">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-300 shrink-0 animate-icon-pulse"></i>
+                        <p class="text-[10px] leading-snug">
+                            <strong>Reflexión de Cierre:</strong> La crisis de la quinua no era un problema de precio, sino de relación, roles y culturas. En la próxima sesión pasaremos a las <strong>habilidades prácticas de resolución de conflictos</strong> y al plan para gestionarlos.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Barra de Controles Inferior -->
+    <div id="controls-bar" class="mt-3 flex items-center gap-4 z-50">
+        <button onclick="prevSlide()" id="btn-prev" class="px-4 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-medium shadow flex items-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Anterior
+        </button>
+        <div class="text-[11px] text-slate-600 flex items-center font-medium">
+            Teclado: ← / → o Espacio
+            <span class="text-teal-800 ml-2 hidden sm:inline font-semibold">| Mueva el ratón para Láser</span>
+        </div>
+        <button onclick="nextSlide()" id="btn-next" class="px-4 py-1.5 bg-sky-900 hover:bg-sky-800 text-white rounded-lg text-xs font-medium shadow flex items-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            Siguiente <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+    </div>
+
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Puntero Láser interactivo
+        const laser = document.getElementById('laser-pointer');
+        const stage = document.getElementById('presentation-stage');
+
+        document.addEventListener('mousemove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+            if (inside) {
+                laser.style.opacity = '1';
+                laser.style.left = e.clientX + 'px';
+                laser.style.top = e.clientY + 'px';
+            } else {
+                laser.style.opacity = '0';
+            }
+        });
+
+        // Navegación entre diapositivas
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progress-bar');
+        const slideCounter = document.getElementById('slide-counter');
+        const topSlideTitle = document.getElementById('top-slide-title');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        function updateUI() {
+            const progress = totalSlides > 1 ? (currentSlide / (totalSlides - 1)) * 100 : 100;
+            progressBar.style.width = `${progress}%`;
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            topSlideTitle.textContent = slides[currentSlide].getAttribute('data-title') || '';
+            btnPrev.disabled = currentSlide === 0;
+            btnNext.disabled = currentSlide === totalSlides - 1;
+        }
+
+        function showSlide(newIndex) {
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = newIndex;
+                void slides[currentSlide].offsetWidth;
+                slides[currentSlide].classList.add('active');
+                updateUI();
+            }
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'f' || e.key === 'F') {
+                e.preventDefault();
+                toggleFullscreen();
+            }
+        });
+
+        function toggleFullscreen() {
+            const icon = document.getElementById('fullscreen-icon');
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+                icon.setAttribute('data-lucide', 'minimize');
+            } else {
+                document.exitFullscreen().catch(() => {});
+                icon.setAttribute('data-lucide', 'maximize');
+            }
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', updateUI);
+    </script>
+</body>
+</html>
